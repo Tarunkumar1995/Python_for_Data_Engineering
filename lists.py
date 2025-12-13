@@ -189,3 +189,82 @@ for k in levels:
     counter[k] = counter.get(k,0)+ 1
 
 print(counter)
+
+
+# merge two dict
+dict1 = {'a': 10, 'b': 20}
+dict2 = {'b': 25, 'c': 30}
+
+result ={}
+
+for k, v in dict1.items():
+    result[k] = v
+
+for k, v in dict2.items():
+    result[k] = result.get(k,0)+ v
+
+print(result)
+
+# merge two JSON datasets by customer_id
+
+data1 = [
+    {"customer_id": 101, "name": "Alice", "city": "New York"},
+    {"customer_id": 102, "name": "Bob", "city": "London"},
+    {"customer_id": 103, "name": "Carol", "city": "Paris"}
+]
+
+data2 = [
+    {"customer_id": 102, "last_login": "2024-11-01", "status": "Active"},
+    {"customer_id": 101, "last_login": "2024-12-10", "status": "Active"},
+    {"customer_id": 103, "last_login": "2024-09-05", "status": "Inactive"},
+    {"customer_id": 104, "last_login": "2024-11-20", "status": "Active"} # New ID, not in data1
+]
+
+merged_dict = {}
+
+for k in data1:  #  {"customer_id": 101, "name": "Alice", "city": "New York"}
+    customer_id = k['customer_id']  # 101
+    merged_dict[customer_id] = k
+
+for k in data2:
+    customer_id = k['customer_id']
+
+    if customer_id not in merged_dict:
+        merged_dict[customer_id] = k
+
+    else:
+        merged_dict[customer_id].update(k)
+
+print(merged_dict)
+
+# 10. Calculate total order price
+
+import pandas as pd
+
+data = [
+    {
+        "order_id": 99,
+        "items": [
+            {"item": "Laptop", "price": 1200, "qty": 1},
+            {"item": "Mouse", "price": 30, "qty": 2} # Total price: 30 * 2 = 60
+        ]
+    },
+    {
+        "order_id": 100,
+        "items": [
+            {"item": "Monitor", "price": 300, "qty": 1},
+            {"item": "Keyboard", "price": 75, "qty": 1}
+        ]
+    }
+]
+
+df = pd.DataFrame(data)
+print("--- Original DataFrame ---")
+print(df)
+
+df["Order_price"] = df["items"].apply(
+       lambda items_list :sum(item["price"]* item["qty"]  for item in items_list)
+)
+
+print("\n--- DataFrame with Total Price ---")
+print(df)
